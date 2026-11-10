@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { NAV_LINKS, SITE } from "@/lib/constants";
-import { GradientButton } from "@/components/ui/GradientButton";
+import { BentoButton } from "@/components/ui/Bento";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 16);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -25,83 +28,91 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
   return (
-    <header className="pointer-events-none fixed top-0 right-0 left-0 z-40 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
       <div
         className={cn(
-          "pointer-events-auto mx-auto max-w-5xl overflow-hidden rounded-2xl transition-all duration-500 sm:rounded-full",
-          "glass-strong border-white/16",
+          "bento-board pointer-events-auto mx-auto max-w-6xl !rounded-[26px] transition-shadow duration-300",
           scrolled || mobileOpen
-            ? "shadow-[0_12px_48px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)]"
-            : "shadow-[0_8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.16)]"
+            ? "shadow-[0_18px_40px_-16px_rgba(60,48,28,0.35)]"
+            : "shadow-[0_10px_24px_-18px_rgba(60,48,28,0.25)]"
         )}
       >
-        <nav className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-5 sm:py-2.5">
+        <nav className="flex items-center justify-between gap-3 py-2 pr-2 pl-3 sm:pl-4">
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2 transition-opacity hover:opacity-90 sm:gap-2.5"
+            className="flex shrink-0 items-center gap-2.5"
             onClick={() => setMobileOpen(false)}
           >
             <Image
-              src="/images/logo-no-background.png"
+              src="/images/logo-mark.png"
               alt={`${SITE.brandName} logo`}
-              width={36}
-              height={36}
+              width={40}
+              height={40}
               loading="eager"
-              className="h-8 w-8 object-contain drop-shadow-[0_4px_12px_rgba(107,78,140,0.4)] sm:h-9 sm:w-9"
+              className="h-9 w-9 rounded-[11px] border border-board-edge object-cover sm:h-10 sm:w-10"
             />
-            <span className="font-display text-lg font-semibold tracking-wide text-text-primary sm:text-xl">
-              {SITE.brandName}
+            <span className="font-serif text-xl font-bold tracking-wide sm:text-[1.4rem]">
+              {SITE.name}
             </span>
           </Link>
 
-          <div className="hidden items-center gap-0.5 md:flex">
+          <div className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3.5 py-2 text-[0.9375rem] font-semibold tracking-wide text-text-primary/90 transition-all duration-200 hover:bg-white/10 hover:text-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={cn(
+                  "rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors",
+                  isActive(link.href)
+                    ? "bg-butter text-ink shadow-[inset_0_-2px_0_var(--butter-edge)]"
+                    : "text-ink-soft hover:bg-bg hover:text-ink"
+                )}
               >
                 {link.label}
               </Link>
             ))}
-            <GradientButton href="/download" className="ml-2 min-h-9 px-5 py-2 text-sm">
+            <BentoButton href="/download" className="ml-2 !min-h-10 !px-5 !py-2 text-sm">
               Download
-            </GradientButton>
+              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </BentoButton>
           </div>
 
           <button
             type="button"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-text-primary transition-colors hover:bg-white/10 md:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-board-edge bg-bg text-ink md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
 
         {mobileOpen && (
-          <div className="border-t border-white/12 md:hidden">
-            <div className="flex max-h-[min(70svh,28rem)] flex-col gap-0.5 overflow-y-auto px-3 py-3">
-              {NAV_LINKS.map((link) => (
+          <div className="border-t border-board-edge/70 p-3 md:hidden">
+            <div className="grid grid-cols-3 gap-2">
+              {NAV_LINKS.map((link, i) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="rounded-xl px-4 py-3 text-base font-semibold tracking-wide text-text-primary transition-colors hover:bg-white/10 active:bg-white/12"
                   onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "bento-tile !rounded-[20px] px-3 py-4 text-center text-sm font-semibold",
+                    ["tone-lavender", "tone-sage", "tone-rose"][i % 3]
+                  )}
                 >
                   {link.label}
                 </Link>
               ))}
-              <GradientButton
-                href="/download"
-                className="mt-2 w-full"
-                onClick={() => setMobileOpen(false)}
-              >
-                Download
-              </GradientButton>
             </div>
+            <BentoButton href="/download" className="mt-3 w-full" onClick={() => setMobileOpen(false)}>
+              Download Ghazl
+              <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+            </BentoButton>
           </div>
         )}
       </div>

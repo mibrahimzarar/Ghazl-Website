@@ -1,39 +1,49 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { SITE } from "@/lib/constants";
 import { homeContent } from "@/lib/content";
-import { GradientButton } from "@/components/ui/GradientButton";
+import { BentoBoard, BentoButton, BentoTile, Eyebrow } from "@/components/ui/Bento";
+import { Reveal } from "@/components/ui/Reveal";
+import { Threads } from "@/components/ui/Threads";
 
 export function FinalCTA() {
   const { cta } = homeContent;
 
   return (
-    <section className="py-16 sm:py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="gradient-border relative overflow-hidden rounded-2xl p-8 text-center sm:rounded-3xl sm:p-16"
-        >
-          <div className="absolute inset-0 bg-gradient-to-br from-gradient-start/20 via-gradient-mid/10 to-gradient-end/20" />
-          <div className="absolute -top-24 left-1/2 h-48 w-72 -translate-x-1/2 rounded-full bg-gradient-mid/25 blur-3xl" />
-          <div className="relative">
-            <h2 className="font-display text-[1.75rem] font-semibold text-text-primary sm:text-4xl md:text-5xl">
-              {cta.title}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[0.95rem] text-text-muted sm:text-lg">
-              {cta.description}
-            </p>
-            <div className="mt-8 flex justify-center">
-              <GradientButton href="/download" className="w-full sm:w-auto">
-                {cta.button}
-              </GradientButton>
-            </div>
-          </div>
-        </motion.div>
-      </div>
+    <section className="px-3 py-6 sm:px-5 sm:py-10">
+      <BentoBoard className="mx-auto max-w-6xl">
+        <div className="grid gap-3 md:grid-cols-12">
+          <Reveal className="md:col-span-9">
+            <BentoTile tone="forest" className="h-full sm:!p-12">
+              <Threads
+                className="absolute inset-x-0 bottom-6 h-16 w-full opacity-40"
+                colors={["#C9A227", "#FFFCF8"]}
+              />
+              <div className="relative pb-16">
+                <Eyebrow className="mb-4 text-butter">Bismillah</Eyebrow>
+                <h2 className="font-serif text-4xl leading-[1.05] font-bold tracking-[-0.02em] sm:text-6xl">
+                  {cta.title}
+                </h2>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+                  {cta.description}
+                </p>
+                <BentoButton href="/download" variant="cream" className="mt-8">
+                  {cta.button}
+                  <ArrowRight className="animate-nudge h-4 w-4" strokeWidth={2.5} />
+                </BentoButton>
+              </div>
+            </BentoTile>
+          </Reveal>
+
+          <Reveal delay={0.1} className="md:col-span-3">
+            <BentoTile tone="butter" className="flex h-full min-h-56 flex-col items-center justify-center text-center">
+              <p dir="rtl" lang="ar" className="font-arabic text-7xl leading-[1.5]">
+                {SITE.nameArabic}
+              </p>
+              <p className="mt-2 font-serif text-lg italic text-ink-soft">to spin, to weave</p>
+            </BentoTile>
+          </Reveal>
+        </div>
+      </BentoBoard>
     </section>
   );
 }

@@ -1,102 +1,129 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { SITE } from "@/lib/constants";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { SITE, VALUES } from "@/lib/constants";
 import { homeContent } from "@/lib/content";
-import { GradientButton } from "@/components/ui/GradientButton";
-import { GradientOrb } from "@/components/effects/GradientOrb";
+import { BentoBoard, BentoButton, BentoTile, Eyebrow } from "@/components/ui/Bento";
+import { Reveal } from "@/components/ui/Reveal";
+import { Threads } from "@/components/ui/Threads";
+
+const CONCEPT =
+  "Ghazl takes its name from the art of spinning thread — a fitting metaphor for two lives carefully woven together with faith, patience, and intention.";
+const VISION =
+  "A privacy-first, deen-centered space for Muslims seeking marriage with sincerity — built on trust, dignity, and purposeful connection.";
 
 export function Hero() {
   const { hero } = homeContent;
 
   return (
-    <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pt-28 pb-16 sm:px-6 sm:pt-32">
-      <GradientOrb className="top-1/4 -left-32 h-[520px] w-[520px] sm:-left-48" color="purple" />
-      <GradientOrb className="top-1/3 -right-28 h-[420px] w-[420px] sm:-right-48" color="rose" />
-      <GradientOrb className="bottom-1/4 left-1/4 h-[320px] w-[320px] sm:left-1/3" color="gold" />
+    <section className="px-3 pt-24 sm:px-5 sm:pt-28">
+      <BentoBoard className="mx-auto max-w-6xl">
+        <div className="grid gap-3 md:grid-cols-12">
+          {/* Headline */}
+          <Reveal immediate className="md:col-span-8 md:row-span-2">
+            <BentoTile tone="ivory" className="flex h-full flex-col justify-between gap-10 sm:!p-10 lg:!p-12">
+              <div>
+                <Eyebrow className="mb-6 text-gold-deep">A halal marriage app</Eyebrow>
+                <h1 className="font-serif text-[2.75rem] leading-[1.02] font-bold tracking-[-0.025em] sm:text-6xl lg:text-[5.25rem]">
+                  Two threads.
+                  <br />
+                  <span className="font-normal italic text-primary">One beautiful</span>{" "}
+                  story.
+                </h1>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+                  {hero.subheadline}
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <BentoButton href="/download" className="sm:min-w-52">
+                  {hero.primaryCta}
+                  <ArrowRight className="animate-nudge h-4 w-4" strokeWidth={2.5} />
+                </BentoButton>
+                <BentoButton href="/about" variant="cream">
+                  {hero.secondaryCta}
+                </BentoButton>
+              </div>
+            </BentoTile>
+          </Reveal>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-0 flex justify-center"
-        >
-          <div className="animate-float relative">
-            {/* Soft glow lives on a separate layer — CSS filter drop-shadow on
-                transparent PNGs paints a dim square on Safari during load. */}
-            <div
-              className="pointer-events-none absolute top-1/2 left-1/2 h-[130%] w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(184,123,138,0.55)_0%,rgba(107,78,140,0.28)_42%,transparent_70%)] blur-2xl"
-              aria-hidden="true"
-            />
-            <Image
-              src="/images/logo-no-background.png"
-              alt={`${SITE.name} logo`}
-              width={180}
-              height={180}
-              preload
-              className="relative h-32 w-32 bg-transparent object-contain sm:h-44 sm:w-44 md:h-52 md:w-52"
-              style={{ backgroundColor: "transparent" }}
-            />
-          </div>
-        </motion.div>
+          {/* Brand */}
+          <Reveal immediate delay={0.08} className="md:col-span-4">
+            <BentoTile tone="lavender" className="flex h-full min-h-48 flex-col justify-between">
+              <div className="flex items-start justify-between">
+                <Image
+                  src="/images/logo-mark.png"
+                  alt={`${SITE.name} logo`}
+                  width={96}
+                  height={96}
+                  preload
+                  className="h-20 w-20 rounded-[22px] object-cover shadow-[0_3px_8px_rgba(0,0,0,0.12)] sm:h-24 sm:w-24"
+                />
+                <p dir="rtl" lang="ar" className="font-arabic text-4xl leading-[1.6] sm:text-5xl">
+                  {SITE.nameArabic}
+                </p>
+              </div>
+              <p className="font-serif text-4xl font-bold tracking-wide">{SITE.name}</p>
+            </BentoTile>
+          </Reveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          dir="rtl"
-          lang="ar"
-          className="font-arabic hero-arabic -mt-3 mb-2 text-5xl sm:-mt-4 sm:mb-3 sm:text-6xl md:text-7xl"
-          aria-label={SITE.nameArabic}
-        >
-          <span className="hero-arabic__shade" aria-hidden="true">
-            {SITE.nameArabic}
-          </span>
-          <span className="hero-arabic__face">{SITE.nameArabic}</span>
-        </motion.p>
+          {/* Motto */}
+          <Reveal immediate delay={0.16} className="md:col-span-4">
+            <BentoTile tone="butter" className="flex h-full min-h-40 flex-col justify-center">
+              <Eyebrow className="mb-2">Our motto</Eyebrow>
+              <p className="font-serif text-2xl leading-snug italic">
+                &ldquo;{SITE.slogan}.&rdquo;
+              </p>
+            </BentoTile>
+          </Reveal>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="font-display relative mx-auto max-w-4xl text-[2rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-5xl md:text-6xl lg:text-7xl"
-        >
-          <span className="hero-slogan inline-block">
-            Two Threads
-            <br />
-            One Beautiful Story
-          </span>
-          <span
-            className="mx-auto mt-3 block h-px w-28 bg-gradient-to-r from-transparent via-gradient-end/70 to-transparent sm:mt-4 sm:w-40"
-            aria-hidden="true"
-          />
-        </motion.h1>
+          {/* Concept */}
+          <Reveal immediate delay={0.24} className="md:col-span-5">
+            <BentoTile tone="rose" className="h-full">
+              <Threads className="absolute inset-x-0 top-6 h-14 w-full opacity-35" colors={["#C9898C", "#1A1A1A"]} />
+              <div className="relative pt-14">
+                <h2 className="font-serif text-2xl font-bold">The concept</h2>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{CONCEPT}</p>
+              </div>
+            </BentoTile>
+          </Reveal>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="mx-auto mt-5 max-w-xl text-[0.95rem] font-medium leading-relaxed text-text-primary/75 sm:mt-6 sm:text-lg"
-        >
-          {hero.subheadline}
-        </motion.p>
+          {/* Vision */}
+          <Reveal immediate delay={0.32} className="md:col-span-4">
+            <BentoTile tone="sage" className="h-full">
+              <h2 className="font-serif text-2xl font-bold">Our vision</h2>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{VISION}</p>
+            </BentoTile>
+          </Reveal>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4"
-        >
-          <GradientButton href="/download" className="min-w-[10.5rem] px-7">
-            {hero.primaryCta}
-          </GradientButton>
-          <GradientButton href="/about" variant="outline" className="min-w-[10.5rem] px-7">
-            {hero.secondaryCta}
-          </GradientButton>
-        </motion.div>
-      </div>
+          {/* Proceed */}
+          <Reveal immediate delay={0.4} className="md:col-span-3">
+            <Link href="/download" aria-label="Download Ghazl" className="group block h-full">
+              <BentoTile tone="periwinkle" className="flex h-full min-h-40 flex-col items-center justify-center gap-4">
+                <span className="btn-bento btn-primary !h-20 !w-20 !rounded-full !p-0 transition-transform group-hover:scale-105 group-active:translate-y-[3px]">
+                  <ArrowRight className="animate-nudge h-8 w-8" strokeWidth={2.5} />
+                </span>
+                <span className="eyebrow">Begin your story</span>
+              </BentoTile>
+            </Link>
+          </Reveal>
+
+          {/* Values */}
+          <Reveal immediate delay={0.48} className="md:col-span-12">
+            <BentoTile tone="ivory" className="!py-5">
+              <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:justify-between">
+                {VALUES.map((value, i) => (
+                  <li key={value} className="flex items-center gap-3">
+                    <span className="font-serif text-xl font-bold sm:text-2xl">{value}</span>
+                    {i < VALUES.length - 1 && (
+                      <span className="hidden h-1.5 w-1.5 rotate-45 bg-gold sm:block" aria-hidden="true" />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </BentoTile>
+          </Reveal>
+        </div>
+      </BentoBoard>
     </section>
   );
 }
