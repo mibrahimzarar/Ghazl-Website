@@ -167,7 +167,7 @@ export const downloadContent = {
       {
         question: "When will the app be available?",
         answer:
-          "Ghazl is launching soon on iOS and Android. Check back here for store links, or contact us at info@intellibud.org for updates.",
+          "Ghazl is launching soon on iOS and Android. Check back here for store links, or contact us at support@ghazl.app for updates.",
       },
     ],
   },
@@ -196,7 +196,7 @@ export const supportContent = {
           {
             question: "How do I delete my account?",
             answer:
-              "Go to Profile > Settings > Delete Account, or email us at info@intellibud.org and we will process your request.",
+              "Go to Profile > Settings > Delete Account, or email us at support@ghazl.app and we will process your request.",
           },
         ],
       },

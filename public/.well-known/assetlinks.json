@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.intellibud.ghazl",
+      "sha256_cert_fingerprints": ["7E:DB:DD:A9:84:5F:DA:26:2A:E6:A5:2C:F7:A5:EE:85:90:8F:1B:8A:25:4A:F9:60:30:74:F5:AC:7C:24:4F:AA"]
+    }
+  }
+]

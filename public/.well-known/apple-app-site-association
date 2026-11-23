@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["AY8VMK24SS.com.intellibud.ghazl"],
+        "components": [
+          { "/": "/wali/*" },
+          { "/": "/i/*" }
+        ]
+      }
+    ]
+  }
+}

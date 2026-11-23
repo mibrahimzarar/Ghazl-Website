@@ -6,7 +6,7 @@ export const SITE = {
   description:
     "A halal Islamic marriage app for sincere Muslims seeking marriage with intention, respect, and privacy.",
   url: "https://ghazl.app",
-  supportEmail: "info@intellibud.org",
+  supportEmail: "support@ghazl.app",
   publisher: "Intellibud Innovations",
   publisherUrl: "https://intellibud.org",
   publisherDomain: "intellibud.org",
