@@ -82,7 +82,7 @@ export function Hero() {
               <Threads className="absolute inset-x-0 top-6 h-14 w-full opacity-35" colors={["#C9898C", "#1A1A1A"]} />
               <div className="relative pt-14">
                 <h2 className="font-serif text-2xl font-bold">The concept</h2>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{CONCEPT}</p>
+                <p className="mt-2 text-[0.95rem] leading-relaxed font-[370] text-ink-soft">{CONCEPT}</p>
               </div>
             </BentoTile>
           </Reveal>
@@ -91,7 +91,7 @@ export function Hero() {
           <Reveal immediate delay={0.32} className="md:col-span-4">
             <BentoTile tone="sage" className="h-full">
               <h2 className="font-serif text-2xl font-bold">Our vision</h2>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{VISION}</p>
+              <p className="mt-2 text-[0.95rem] leading-relaxed font-[370] text-ink-soft">{VISION}</p>
             </BentoTile>
           </Reveal>
 

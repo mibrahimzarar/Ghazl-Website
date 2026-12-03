@@ -1,6 +1,7 @@
 import { BlessingButton } from "@/components/wali/BlessingButton";
 import type { WaliLinkView } from "@/lib/wali/waliLink";
 import {
+  SECTION_EDGES,
   SECTION_TONES,
   type WaliDiscoverCard,
   type WaliSection,
@@ -33,9 +34,10 @@ function SectionCard({ section }: { section: WaliSection }) {
       className="rounded-2xl border px-4 py-4"
       style={{
         background: SECTION_TONES[section.tone],
-        borderColor: "#D0C7B6",
-        borderBottomWidth: 4,
-        borderBottomColor: "#D2C4A8",
+        borderWidth: 1.5,
+        borderColor: SECTION_EDGES[section.tone],
+        borderBottomWidth: 5,
+        borderBottomColor: SECTION_EDGES[section.tone],
       }}
     >
       <h2

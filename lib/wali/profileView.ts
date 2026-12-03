@@ -490,3 +490,14 @@ export const SECTION_TONES: Record<WaliSection["tone"], string> = {
   rose: "#F0D5D7",
   ivory: "#FFFCF8",
 };
+
+/** Darker edge per tone — matches the app's bentoTileEdge bevels. */
+export const SECTION_EDGES: Record<WaliSection["tone"], string> = {
+  sage: "#94AA80",
+  lavender: "#9787C4",
+  butter: "#C4B66A",
+  peach: "#C99A7A",
+  periwinkle: "#8A929F",
+  rose: "#C9898C",
+  ivory: "#BBAE93",
+};
