@@ -312,6 +312,56 @@ Contact us at ${SITE.supportEmail} to exercise these rights.`,
   ],
 };
 
+export const deleteAccountContent = {
+  title: "Delete Your Account",
+  lastUpdated: "December 3, 2026",
+  sections: [
+    {
+      title: "Overview",
+      content: `You can permanently delete your ${SITE.brandName} account (published by ${SITE.publisher}) at any time, either from inside the app or by emailing us. Deletion is permanent and cannot be undone.`,
+    },
+    {
+      title: "Delete in the App",
+      content: `1. Open Ghazl and sign in.
+2. Go to the Profile tab and tap Settings.
+3. Scroll down and tap Delete account.
+4. Optionally choose a reason, then tap Delete forever.
+
+Your account is deleted straight away and you are signed out. If automatic emails are enabled, we send a short confirmation to the email address on the account.`,
+    },
+    {
+      title: "Delete by Email",
+      content: `If you can no longer access the app, email ${SITE.supportEmail} from the email address registered to your Ghazl account with the subject "Delete my account". We may ask you to confirm the request so that no one else can delete your account. We complete email requests within 30 days.
+
+Accounts that are suspended or banned cannot be deleted from inside the app. Contact us by email instead.`,
+    },
+    {
+      title: "What We Delete",
+      content: `When your account is deleted, we permanently remove:
+• Your account and sign-in details
+• Your profile, including bio, preferences and verification information
+• All of your photos
+• Your matches, likes, passes and blocks
+• Your conversations and messages
+• Reports you made or that were made about you`,
+    },
+    {
+      title: "What We Keep",
+      content: `• The reason you chose when deleting, which is stored anonymously with no link to you or your account. We use it only to improve Ghazl.
+• A record of the confirmation email sent to your address, if one was sent.
+• Any information we must keep by law, only for as long as the law requires.`,
+    },
+    {
+      title: "Subscriptions",
+      content: `Deleting your account does not cancel a subscription bought through the App Store or Google Play. Cancel it first in your App Store or Google Play subscription settings so you are not charged again.`,
+    },
+    {
+      title: "Contact",
+      content: `For questions about deleting your account or your data, contact us at ${SITE.supportEmail}.`,
+    },
+  ],
+};
+
 export const termsContent = {
   title: "Terms of Service",
   lastUpdated: "July 17, 2026",

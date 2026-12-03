@@ -28,6 +28,7 @@ export const FOOTER_LINKS = {
   legal: [
     { href: "/privacy", label: "Privacy Policy" },
     { href: "/terms", label: "Terms of Service" },
+    { href: "/delete-account", label: "Delete Account" },
   ],
 } as const;
 
