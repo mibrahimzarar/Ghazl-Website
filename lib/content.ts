@@ -362,6 +362,68 @@ Accounts that are suspended or banned cannot be deleted from inside the app. Con
   ],
 };
 
+export const childSafetyContent = {
+  title: "Child Safety Standards",
+  lastUpdated: "December 6, 2026",
+  sections: [
+    {
+      title: "Our Commitment",
+      content: `${SITE.brandName} (published by ${SITE.publisher}) has zero tolerance for child sexual abuse and exploitation (CSAE) and child sexual abuse material (CSAM). These standards apply to every part of ${SITE.name}: profiles, photos, messages, and any other content or activity on the platform.`,
+    },
+    {
+      title: "Adults Only",
+      content: `${SITE.name} is a marriage app for adults. You must be at least 18 years old to create an account.
+• Every member must enter their date of birth during sign-up, and accounts under 18 are blocked.
+• Profiles that appear to belong to a minor are removed, and the account is banned.
+• Members who misrepresent their age are permanently banned.`,
+    },
+    {
+      title: "Prohibited Content & Conduct",
+      content: `The following is strictly prohibited on ${SITE.name}:
+• Creating, sharing, requesting, or linking to child sexual abuse material (CSAM) in any form, including drawn, edited, or AI-generated content
+• Grooming, or any attempt to contact, befriend, or build trust with a minor for sexual purposes
+• Sexualising minors in any way, including in text, photos, or profile details
+• Sextortion, or any threat to share intimate images involving a minor
+• Using ${SITE.name} to arrange contact with a minor, or to arrange marriage involving anyone under 18
+• Trafficking or any other exploitation of children`,
+    },
+    {
+      title: "How We Detect & Prevent Abuse",
+      content: `• Every member must accept our community oath and Terms of Service before using the app.
+• Messages are automatically screened for harmful content, including sexual content, coercion, and signs that a member may be a minor. Flagged conversations go to our moderation team for review.
+• Our team reviews profile photos and reported content.
+• Members can block anyone at any time.`,
+    },
+    {
+      title: "How to Report",
+      content: `In the app: open the member's profile or your conversation with them, tap Report, choose a reason, and add details. Reports are confidential, and the reported member is not told who reported them. You can follow the status of your reports under Settings > Reports.
+
+By email: contact ${SITE.supportEmail} with the subject "Child Safety". Include the member's name and any details that will help us find the account. Do not attach or forward images that may show a child being abused. Describe them instead.
+
+If a child is in immediate danger, contact your local police or emergency services first.`,
+    },
+    {
+      title: "How We Respond",
+      content: `We treat every child safety report as urgent:
+• We review child safety reports as a priority and restrict the account while we investigate.
+• Accounts involved in CSAE are permanently banned, and their content is removed.
+• We keep the evidence that law enforcement requires.
+• We report confirmed CSAM and child exploitation to the National Center for Missing & Exploited Children (NCMEC) and to the relevant national and regional authorities, as required by law.
+• We cooperate fully with law enforcement investigations.`,
+    },
+    {
+      title: "Legal Compliance",
+      content: `${SITE.publisher} complies with all applicable child safety laws and regulations in every country where ${SITE.name} is available, including laws that require us to report child sexual abuse material to the authorities.`,
+    },
+    {
+      title: "Child Safety Contact",
+      content: `${SITE.publisher} has a designated point of contact for child safety. They can speak to our CSAM prevention practices and compliance, and they handle questions from app stores, law enforcement, and child safety organisations.
+
+Email: ${SITE.supportEmail} (subject: "Child Safety")`,
+    },
+  ],
+};
+
 export const termsContent = {
   title: "Terms of Service",
   lastUpdated: "July 17, 2026",
